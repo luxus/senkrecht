@@ -1,0 +1,569 @@
+[
+  {
+    "family": "Overpass",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Overpass",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/overpass"
+  },
+  {
+    "family": "Inter",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Inter",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/inter"
+  },
+  {
+    "family": "Roboto",
+    "category": "Grotesk",
+    "license": "Apache-2.0",
+    "google": "https://fonts.google.com/specimen/Roboto",
+    "repo": "https://github.com/google/fonts/tree/main/apache/roboto"
+  },
+  {
+    "family": "Manrope",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Manrope",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/manrope"
+  },
+  {
+    "family": "DM Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/DM+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/dmsans"
+  },
+  {
+    "family": "Source Sans 3",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Source+Sans+3",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/sourcesans3"
+  },
+  {
+    "family": "Work Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Work+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/worksans"
+  },
+  {
+    "family": "Nunito Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Nunito+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/nunitosans"
+  },
+  {
+    "family": "Figtree",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Figtree",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/figtree"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/ibmplexsans"
+  },
+  {
+    "family": "Barlow",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Barlow",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/barlow"
+  },
+  {
+    "family": "Archivo",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Archivo",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/archivo"
+  },
+  {
+    "family": "Karla",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Karla",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/karla"
+  },
+  {
+    "family": "Reddit Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Reddit+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/redditsans"
+  },
+  {
+    "family": "Albert Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Albert+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/albertsans"
+  },
+  {
+    "family": "Onest",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Onest",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/onest"
+  },
+  {
+    "family": "Schibsted Grotesk",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Schibsted+Grotesk",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk"
+  },
+  {
+    "family": "Plus Jakarta Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Plus+Jakarta+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/plusjakartasans"
+  },
+  {
+    "family": "Hanken Grotesk",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Hanken+Grotesk",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/hankengrotesk"
+  },
+  {
+    "family": "Familjen Grotesk",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Familjen+Grotesk",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/familjengrotesk"
+  },
+  {
+    "family": "Libre Franklin",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Libre+Franklin",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/librefranklin"
+  },
+  {
+    "family": "Mulish",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Mulish",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/mulish"
+  },
+  {
+    "family": "Public Sans",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Public+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/publicsans"
+  },
+  {
+    "family": "Be Vietnam Pro",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bevietnampro"
+  },
+  {
+    "family": "Red Hat Text",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Red+Hat+Text",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/redhattext"
+  },
+  {
+    "family": "Commissioner",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Commissioner",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/commissioner"
+  },
+  {
+    "family": "Epilogue",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Epilogue",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/epilogue"
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "category": "Grotesk",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque"
+  },
+  {
+    "family": "Instrument Sans",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Instrument+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/instrumentsans"
+  },
+  {
+    "family": "Host Grotesk",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Host+Grotesk",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/hostgrotesk"
+  },
+  {
+    "family": "Outfit",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Outfit",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/outfit"
+  },
+  {
+    "family": "Montserrat",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Montserrat",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/montserrat"
+  },
+  {
+    "family": "Poppins",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Poppins",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/poppins"
+  },
+  {
+    "family": "Josefin Sans",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Josefin+Sans",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/josefinsans"
+  },
+  {
+    "family": "Space Grotesk",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Space+Grotesk",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk"
+  },
+  {
+    "family": "Syne",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Syne",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/syne"
+  },
+  {
+    "family": "Unbounded",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Unbounded",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/unbounded"
+  },
+  {
+    "family": "Raleway",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Raleway",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/raleway"
+  },
+  {
+    "family": "Urbanist",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Urbanist",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/urbanist"
+  },
+  {
+    "family": "Jost",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Jost",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/jost"
+  },
+  {
+    "family": "Sora",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Sora",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/sora"
+  },
+  {
+    "family": "League Spartan",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/League+Spartan",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/leaguespartan"
+  },
+  {
+    "family": "Geologica",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Geologica",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/geologica"
+  },
+  {
+    "family": "Gabarito",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Gabarito",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/gabarito"
+  },
+  {
+    "family": "Anybody",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Anybody",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/anybody"
+  },
+  {
+    "family": "Exo 2",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Exo+2",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/exo2"
+  },
+  {
+    "family": "Quicksand",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Quicksand",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/quicksand"
+  },
+  {
+    "family": "Lexend",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Lexend",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/lexend"
+  },
+  {
+    "family": "Rubik",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Rubik",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/rubik"
+  },
+  {
+    "family": "Nunito",
+    "category": "Geometrisch",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Nunito",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/nunito"
+  },
+  {
+    "family": "Playfair Display",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Playfair+Display",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay"
+  },
+  {
+    "family": "Fraunces",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Fraunces",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/fraunces"
+  },
+  {
+    "family": "Bodoni Moda",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Bodoni+Moda",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bodonimoda"
+  },
+  {
+    "family": "Libre Baskerville",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Libre+Baskerville",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/librebaskerville"
+  },
+  {
+    "family": "Cinzel",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Cinzel",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/cinzel"
+  },
+  {
+    "family": "EB Garamond",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/EB+Garamond",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/ebgaramond"
+  },
+  {
+    "family": "Lora",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Lora",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/lora"
+  },
+  {
+    "family": "Newsreader",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Newsreader",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/newsreader"
+  },
+  {
+    "family": "Cormorant Garamond",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Cormorant+Garamond",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/cormorantgaramond"
+  },
+  {
+    "family": "Spectral",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Spectral",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/spectral"
+  },
+  {
+    "family": "Instrument Serif",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Instrument+Serif",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/instrumentserif"
+  },
+  {
+    "family": "Source Serif 4",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Source+Serif+4",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/sourceserif4"
+  },
+  {
+    "family": "Literata",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Literata",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/literata"
+  },
+  {
+    "family": "Young Serif",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Young+Serif",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/youngserif"
+  },
+  {
+    "family": "Merriweather",
+    "category": "Serif",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Merriweather",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/merriweather"
+  },
+  {
+    "family": "Bebas Neue",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Bebas+Neue",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bebasneue"
+  },
+  {
+    "family": "Anton",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Anton",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/anton"
+  },
+  {
+    "family": "Oswald",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Oswald",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/oswald"
+  },
+  {
+    "family": "Staatliches",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Staatliches",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/staatliches"
+  },
+  {
+    "family": "Archivo Black",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Archivo+Black",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/archivoblack"
+  },
+  {
+    "family": "Teko",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Teko",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/teko"
+  },
+  {
+    "family": "Big Shoulders Display",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Big+Shoulders+Display",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bigshouldersdisplay"
+  },
+  {
+    "family": "Russo One",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Russo+One",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/russoone"
+  },
+  {
+    "family": "Abril Fatface",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Abril+Fatface",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/abrilfatface"
+  },
+  {
+    "family": "Climate Crisis",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Climate+Crisis",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/climatecrisis"
+  },
+  {
+    "family": "Bungee",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Bungee",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bungee"
+  },
+  {
+    "family": "Bowlby One",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Bowlby+One",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/bowlbyone"
+  },
+  {
+    "family": "Poiret One",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Poiret+One",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/poiretone"
+  },
+  {
+    "family": "Syncopate",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Syncopate",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/syncopate"
+  },
+  {
+    "family": "Orbitron",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Orbitron",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/orbitron"
+  },
+  {
+    "family": "Oxanium",
+    "category": "Display",
+    "license": "OFL-1.1",
+    "google": "https://fonts.google.com/specimen/Oxanium",
+    "repo": "https://github.com/google/fonts/tree/main/ofl/oxanium"
+  }
+]

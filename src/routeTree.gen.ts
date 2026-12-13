@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FavoritenRouteImport } from './routes/favoriten'
 import { Route as ApiFontRouteImport } from './routes/api/font'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritenRoute = FavoritenRouteImport.update({
+  id: '/favoriten',
+  path: '/favoriten',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFontRoute = ApiFontRouteImport.update({
@@ -25,27 +31,31 @@ const ApiFontRoute = ApiFontRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/favoriten': typeof FavoritenRoute
   '/api/font': typeof ApiFontRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/favoriten': typeof FavoritenRoute
   '/api/font': typeof ApiFontRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/favoriten': typeof FavoritenRoute
   '/api/font': typeof ApiFontRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/font'
+  fullPaths: '/' | '/favoriten' | '/api/font'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/font'
-  id: '__root__' | '/' | '/api/font'
+  to: '/' | '/favoriten' | '/api/font'
+  id: '__root__' | '/' | '/favoriten' | '/api/font'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FavoritenRoute: typeof FavoritenRoute
   ApiFontRoute: typeof ApiFontRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoriten': {
+      id: '/favoriten'
+      path: '/favoriten'
+      fullPath: '/favoriten'
+      preLoaderRoute: typeof FavoritenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/font': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FavoritenRoute: FavoritenRoute,
   ApiFontRoute: ApiFontRoute,
 }
 export const routeTree = rootRouteImport

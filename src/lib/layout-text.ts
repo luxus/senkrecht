@@ -101,7 +101,7 @@ export function layoutText(
     let x = 0;
     if (font) {
       const warp = warpA ? warpFor(font) : null;
-      for (const ch of Array.from(line).slice(0, 80)) {
+      for (const ch of Array.from(line).slice(0, 180)) {
         if (ch === " ") {
           const sp = font.charToGlyph(" ");
           x += (sp.advanceWidth || em * 0.33) + track;
