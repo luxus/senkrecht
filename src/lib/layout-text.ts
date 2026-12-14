@@ -94,7 +94,7 @@ export function layoutText(
     };
     const font = fonts.get(style.weight);
     const em = font?.unitsPerEm ?? refEm;
-    const scale = clamp(style.size, 0.15, 1.6) * (refEm / em);
+    const scale = clamp(style.size, 0.08, 2) * (refEm / em);
     const leading = clamp(style.leading, 0.25, 1.8);
     const track = style.trackingEm * em;
     const glyphs: { d: string; x: number; x1: number; y1: number; x2: number; y2: number }[] = [];

@@ -25,31 +25,33 @@ type BlindSection = {
   text: string;
   size: number;
   track: number;
+  weight: string;
   on: boolean;
 };
 
 const BLIND: BlindSection[] = [
-  { id: "h1", label: "Titel", text: "DER LETZTE KUNDE", size: 100, track: 30, on: true },
-  { id: "h2", label: "Zwischentitel", text: "Eine kurze Geschichte aus dem Stuhl", size: 62, track: 0, on: true },
+  { id: "h1", label: "Titel", text: "DER LETZTE KUNDE", size: 56, track: 0, weight: "700", on: true },
+  { id: "h2", label: "Zwischentitel", text: "Eine kurze Geschichte aus dem Stuhl", size: 28, track: 0, weight: "500", on: true },
   {
     id: "text",
     label: "Text",
     text: "Herr Alder kam ohne Termin.\nAuf dem Kopf ein Hut, der seit 1987 dieselbe Meinung hatte.\nEr setzte sich in den ersten Stuhl, als gehöre ihm der Laden, und wollte nur die Spitzen.\nMarena schnitt. Der Hut blieb auf dem Knie. Alder schlief ein, bevor die Schere warm war.\nAls er aufwachte, war der Bart weg, der Hut noch da, und draussen regnete es genau richtig.\nEr liess den Hut da, als Anzahlung für das nächste Mal.",
-    size: 100,
-    track: 6,
+    size: 16,
+    track: 0,
+    weight: "400",
     on: true,
   },
-  { id: "fuss", label: "Fusszeile", text: "MARENA CUTZ  ·  Walk-ins, solange der Stuhl warm ist", size: 78, track: 90, on: true },
+  { id: "fuss", label: "Fusszeile", text: "MARENA CUTZ  ·  Walk-ins, solange der Stuhl warm ist", size: 11, track: 0, weight: "400", on: true },
 ];
 
 function defaultStyle(index: number): LineStyle {
-  if (index === 1) return { trackingEm: 0.46, size: 0.4, align: "center", leading: 0.9, weight: "100" };
+  if (index === 1) return { trackingEm: 0.46, size: 0.4, align: "left", leading: 0.9, weight: "100" };
   return { trackingEm: 0, size: 1, align: "left", leading: 0.7, weight: "100" };
 }
 
 function fitStyles(text: string, prev: LineStyle[]): LineStyle[] {
   const count = Math.min(6, Math.max(text.split("\n").length, 1));
-  return Array.from({ length: count }, (_, i) => {
+  const rows = Array.from({ length: count }, (_, i) => {
     const base = prev[i] ?? defaultStyle(i);
     const fallback = defaultStyle(i);
     return {
@@ -60,6 +62,8 @@ function fitStyles(text: string, prev: LineStyle[]): LineStyle[] {
       weight: base.weight ?? fallback.weight,
     };
   });
+  const align = rows[0]?.align ?? "left";
+  return rows.map((row) => ({ ...row, align }));
 }
 
 type UploadFace = { id: string; name: string; font: Font };
@@ -129,7 +133,14 @@ function Home() {
       ? { ...style, weight: nearestWeight(style.weight, openCuts) }
       : style,
   );
-  const weights = [...new Set(styles.map((style) => style.weight))];
+  const blindWeights = showBlind
+    ? blind.map((section) =>
+        openCuts && openCuts.length > 0 && !openCuts.some((weight) => weight === section.weight)
+          ? nearestWeight(section.weight, openCuts)
+          : section.weight,
+      )
+    : [];
+  const weights = [...new Set([...styles.map((style) => style.weight), ...blindWeights])];
   const weightKey = weights.join("|");
 
   useEffect(() => {
@@ -328,36 +339,56 @@ function Home() {
             setNote("");
           }}
         />
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-line text-sm">
-          <Upload className="h-4 w-4" />
-          Schrift laden
-          <input
-            type="file"
-            accept=".ttf,.otf,.woff,font/ttf,font/otf,font/woff"
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              event.target.value = "";
-              if (!file) return;
-              file.arrayBuffer().then(async (buffer) => {
-                try {
-                  const font = await parseFontFile(buffer);
-                  const id = Date.now().toString(36);
-                  setUploads((prev) => [...prev, { id, name: file.name.replace(/\.[^.]+$/, ""), font }]);
-                  setFamily(`upload:${id}`);
-                  setQuery("");
-                } catch (err) {
-                  setNote(err instanceof Error ? err.message : "Datei nicht lesbar");
-                }
-              });
-            }}
-          />
-        </label>
-        <p className="mt-2 text-xs text-muted">TTF, OTF oder WOFF. Ein Schnitt pro Datei.</p>
       </aside>
 
       <main className="min-w-0 px-4 py-4 lg:px-8 lg:py-6">
-        <div className="flex flex-wrap items-center gap-2">
+        {showMark || showBlind ? (
+          <>
+            <p className="mb-3 text-xs tracking-widest text-muted/50 uppercase">
+              {familyLabel}
+              {family.startsWith("upload:") ? null : (
+                <>
+                  {" · "}
+                  <a href={fontLinks(family).google} target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-2">
+                    Google Fonts
+                  </a>
+                  {" · "}
+                  <a href={fontLinks(family).repo} target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-2">
+                    Repo
+                  </a>
+                  {" · "}
+                  <a href="fonts.json" className="underline decoration-current/30 underline-offset-2">
+                    fonts.json
+                  </a>
+                </>
+              )}
+            </p>
+            <section
+              className={`overflow-x-auto rounded-3xl border px-5 py-8 lg:px-10 lg:py-12 ${
+                night ? "border-paper/15 bg-ink text-paper" : "border-line bg-sheet text-ink"
+              }`}
+            >
+              {phase === "error" ? (
+                <p className="font-display text-3xl text-copper">{error}</p>
+              ) : phase === "loading" || !warped ? (
+                <p className="font-display text-4xl">Lädt {familyLabel}…</p>
+              ) : (
+                <>
+                  {showMark ? (
+                    <Specimen block={warped} refWidth={refWidth} px={100} copper={copper} label={`${text}, rechtes Bein des A senkrecht`} />
+                  ) : null}
+                  {showBlind ? (
+                    <div className={showMark ? "mt-12" : ""}>
+                      <Story fontMap={fontMap} cuts={openCuts} sections={blind} />
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </section>
+          </>
+        ) : null}
+
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           <button
             type="button"
             aria-pressed={saved}
@@ -394,6 +425,31 @@ function Home() {
           <Link to="/favoriten" className="flex min-h-11 items-center rounded-full bg-sheet px-4 text-sm">
             Favoriten{favs.length ? ` ${favs.length}` : ""}
           </Link>
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sheet px-4 text-sm">
+            <Upload className="h-4 w-4" />
+            Schrift laden
+            <input
+              type="file"
+              accept=".ttf,.otf,.woff,font/ttf,font/otf,font/woff"
+              className="sr-only"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (!file) return;
+                file.arrayBuffer().then(async (buffer) => {
+                  try {
+                    const font = await parseFontFile(buffer);
+                    const id = Date.now().toString(36);
+                    setUploads((prev) => [...prev, { id, name: file.name.replace(/\.[^.]+$/, ""), font }]);
+                    setFamily(`upload:${id}`);
+                    setQuery("");
+                  } catch (err) {
+                    setNote(err instanceof Error ? err.message : "Datei nicht lesbar");
+                  }
+                });
+              }}
+            />
+          </label>
           <button
             type="button"
             aria-pressed={night}
@@ -427,7 +483,7 @@ function Home() {
             />
           ))}
         </div>
-        {showBlind ? <BlindSettings sections={blind} onChange={setBlind} /> : null}
+        {showBlind ? <BlindSettings sections={blind} cuts={cuts} onChange={setBlind} /> : null}
 
         <div className="mt-4 flex flex-wrap gap-2">
           <button
@@ -468,56 +524,6 @@ function Home() {
           />
         </label>
         </>
-        ) : null}
-
-        {showMark || showBlind ? (
-          <>
-            <p className="mt-8 mb-3 text-xs tracking-widest text-muted/50 uppercase">
-              {familyLabel}
-              {family.startsWith("upload:") ? null : (
-                <>
-                  {" · "}
-                  <a href={fontLinks(family).google} target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-2">
-                    Google Fonts
-                  </a>
-                  {" · "}
-                  <a href={fontLinks(family).repo} target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-2">
-                    Repo
-                  </a>
-                  {" · "}
-                  <a href="fonts.json" className="underline decoration-current/30 underline-offset-2">
-                    fonts.json
-                  </a>
-                </>
-              )}
-            </p>
-            <section
-              className={`rounded-3xl border px-5 py-8 lg:px-10 lg:py-12 ${
-                night ? "border-paper/15 bg-ink text-paper" : "border-line bg-sheet text-ink"
-              }`}
-            >
-              {phase === "error" ? (
-                <p className="font-display text-3xl text-copper">{error}</p>
-              ) : phase === "loading" || !warped ? (
-                <p className="font-display text-4xl">Lädt {familyLabel}…</p>
-              ) : (
-                <>
-                  {showMark ? (
-                    <Specimen block={warped} refWidth={refWidth} copper={copper} label={`${text}, rechtes Bein des A senkrecht`} />
-                  ) : null}
-                  {showBlind ? (
-                    <div className={showMark ? "mt-12" : ""}>
-                      <Story
-                        fontMap={fontMap}
-                        weight={styles[0]?.weight ?? "400"}
-                        sections={blind}
-                      />
-                    </div>
-                  ) : null}
-                </>
-              )}
-            </section>
-          </>
         ) : null}
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -572,12 +578,15 @@ function Home() {
 
 function BlindSettings({
   sections,
+  cuts,
   onChange,
 }: {
   sections: BlindSection[];
+  cuts: Record<string, boolean> | null;
   onChange: (next: BlindSection[]) => void;
 }) {
   const allOn = sections.every((section) => section.on);
+  const open = cuts ? WEIGHTS.filter((weight) => cuts[weight]) : null;
   function patch(id: string, next: Partial<BlindSection>) {
     onChange(sections.map((section) => (section.id === id ? { ...section, ...next } : section)));
   }
@@ -603,16 +612,46 @@ function BlindSettings({
           </button>
         ))}
       </div>
-      {sections.map((section) =>
-        section.on ? (
+      {sections.map((section) => {
+        if (!section.on) return null;
+        const used =
+          open && open.length > 0 && !open.some((weight) => weight === section.weight)
+            ? nearestWeight(section.weight, open)
+            : section.weight;
+        return (
           <div key={section.id} className="rounded-2xl border border-line bg-sheet px-3 py-3">
             <p className="text-xs tracking-widest text-muted uppercase">{section.label}</p>
+            <div className="mt-3 flex flex-wrap gap-1">
+              {WEIGHTS.map((item) => {
+                const available = cuts ? cuts[item] === true : true;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={used === item}
+                    disabled={!available}
+                    title={available ? `Schnitt ${item}` : "Diesen Schnitt gibt es nicht"}
+                    onClick={() => patch(section.id, { weight: item })}
+                    className={`min-h-9 min-w-9 rounded-full px-2 text-sm tabular-nums ${
+                      !available ? "cursor-not-allowed text-muted/40" : used === item ? "bg-ink text-paper" : "text-muted"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+            {used !== section.weight ? (
+              <p className="mt-2 text-xs text-muted">
+                Gewünscht {section.weight}, genommen {used}. Die {section.weight} bleibt gemerkt.
+              </p>
+            ) : null}
             <label className="mt-3 flex items-center gap-3 text-sm text-muted">
-              <span className="w-32 shrink-0 tabular-nums">Größe {section.size}</span>
+              <span className="w-32 shrink-0 tabular-nums">Größe {section.size} px</span>
               <input
                 type="range"
                 min={8}
-                max={100}
+                max={200}
                 value={section.size}
                 aria-label={`Größe ${section.label}`}
                 onChange={(event) => patch(section.id, { size: Number(event.target.value) })}
@@ -633,32 +672,36 @@ function BlindSettings({
               />
             </label>
           </div>
-        ) : null,
-      )}
+        );
+      })}
     </div>
   );
 }
 
 function Story({
   fontMap,
-  weight,
+  cuts,
   sections,
 }: {
   fontMap: Map<string, Font>;
-  weight: string;
+  cuts: string[] | null;
   sections: BlindSection[];
 }) {
-  const font = fontMap.get(weight);
-  if (!font) return <p className="text-sm text-muted">Lädt…</p>;
   return (
     <div className="flex flex-col gap-8">
       {sections.map((section) => {
         if (!section.on) return null;
+        const weight =
+          cuts && cuts.length > 0 && !cuts.some((item) => item === section.weight)
+            ? nearestWeight(section.weight, cuts)
+            : section.weight;
+        const font = fontMap.get(weight);
+        if (!font) return <p key={section.id} className="text-sm text-muted">Lädt…</p>;
         const lines = section.text.split("\n");
         const map = new Map<string, Font>([[weight, font]]);
         const style: LineStyle = {
           trackingEm: section.track / 1000,
-          size: 1,
+          size: section.size / 100,
           align: section.id === "fuss" ? "center" : "left",
           leading: section.id === "text" ? 1.25 : 0.9,
           weight,
@@ -666,8 +709,8 @@ function Story({
         const block = layoutText(map, section.text, lines.map(() => style), true);
         if (!block) return null;
         return (
-          <div key={section.id} style={{ width: `${section.size}%` }}>
-            <Specimen block={block} refWidth={block.width} copper={false} label={section.text} />
+          <div key={section.id}>
+            <Specimen block={block} refWidth={block.width} px={100} copper={false} label={section.text} />
           </div>
         );
       })}
@@ -699,6 +742,7 @@ function LineTune({
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs tracking-widest text-muted uppercase">Zeile {index + 1}</span>
         <span className="min-w-0 flex-1 truncate text-sm">{preview}</span>
+        {index === 0 ? (
         <div className="flex rounded-full bg-paper p-0.5">
           {(
             [
@@ -718,6 +762,7 @@ function LineTune({
             </button>
           ))}
         </div>
+        ) : null}
       </div>
       <div className="mt-3 flex flex-wrap gap-1">
         {WEIGHTS.map((item) => {
@@ -746,11 +791,11 @@ function LineTune({
       ) : null}
       {problem ? <p className="mt-2 text-sm text-copper">{problem}</p> : null}
       <label className="mt-3 flex items-center gap-3 text-sm text-muted">
-        <span className="w-32 shrink-0 tabular-nums">Größe {Math.round(style.size * 100)}</span>
+        <span className="w-32 shrink-0 tabular-nums">Größe {Math.round(style.size * 100)} px</span>
         <input
           type="range"
-          min={15}
-          max={160}
+          min={8}
+          max={200}
           value={Math.round(style.size * 100)}
           aria-label={`Größe Zeile ${index + 1}`}
           onChange={(event) => onChange({ ...style, size: Number(event.target.value) / 100 })}

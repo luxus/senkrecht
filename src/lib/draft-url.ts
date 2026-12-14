@@ -27,7 +27,7 @@ function clamp(n: number, lo: number, hi: number, fallback: number) {
 }
 
 function fallbackStyle(index: number): LineStyle {
-  if (index === 1) return { trackingEm: 0.46, size: 0.4, align: "center", leading: 0.9, weight: "100" };
+  if (index === 1) return { trackingEm: 0.46, size: 0.4, align: "left", leading: 0.9, weight: "100" };
   return { trackingEm: 0, size: 1, align: "left", leading: 0.7, weight: "100" };
 }
 
@@ -48,7 +48,7 @@ export function decodeLine(raw: string, index: number): LineStyle {
   const known = (WEIGHTS as readonly string[]).includes(weight ?? "");
   return {
     weight: known ? weight! : base.weight,
-    size: clamp(Number(size) / 100, 0.15, 1.6, base.size),
+    size: clamp(Number(size) / 100, 0.08, 2, base.size),
     trackingEm: clamp(Number(track) / 1000, -0.08, 0.9, base.trackingEm),
     leading: clamp(Number(leading) / 100, 0.28, 1.6, base.leading),
     align: ALIGN[align ?? ""] ?? base.align,
